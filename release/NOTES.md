@@ -1,3 +1,3 @@
-Schnelleres Zeichnen: Die Zeichenroutinen der Grafik-Bibliothek liegen jetzt im schnellen internen Befehlsspeicher
-(ca. 15 KB). Der Direktmodus aus 2.0.12 wurde wieder entfernt (nicht schneller, starkes Bildreißen).
-Zum Vergleich mit 2.0.12: nach dem Update auf jede Seite wischen und `speicher` schicken.
+Zurück auf die Basis von 2.0.12 (großer Zeichenpuffer, Messung je Seite): Die Zeichenroutinen im schnellen Speicher
+(2.0.13) brachten nur ~5 % und kosteten 18 KB internen Speicher – wieder entfernt. Neu: keine feste Pause mehr
+zwischen den Bildern während des Wischens.
