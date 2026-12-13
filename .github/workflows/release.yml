@@ -1,0 +1,29 @@
+# Erstellt automatisch einen Release-ENTWURF, sobald im Zweig "releases" eine neue release/version.txt ankommt.
+# Veröffentlicht wird erst, wenn ein Mensch auf GitHub "Publish release" drückt – vorher sieht das Display nichts
+# (es lädt nur von releases/latest/download/…, und Entwürfe zählen dort nicht).
+name: Release-Entwurf erstellen
+on:
+  push:
+    branches: [releases]
+    paths: ['release/version.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Entwurf anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(tr -d ' \r\n' < release/version.txt)
+          if gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[].tag_name' | grep -qx "v$V"; then
+            echo "Release oder Entwurf v$V gibt es schon – nichts zu tun."
+            exit 0
+          fi
+          NOTES="SchleifAir Screen $V"
+          if [ -f release/NOTES.md ]; then NOTES=$(cat release/NOTES.md); fi
+          gh release create "v$V" release/firmware.bin release/version.txt \
+            --draft --title "$V" --notes "$NOTES" --target "$GITHUB_SHA"
