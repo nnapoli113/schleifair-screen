@@ -1,3 +1,5 @@
-Zurück auf die Basis von 2.0.12 (großer Zeichenpuffer, Messung je Seite): Die Zeichenroutinen im schnellen Speicher
-(2.0.13) brachten nur ~5 % und kosteten 18 KB internen Speicher – wieder entfernt. Neu: keine feste Pause mehr
-zwischen den Bildern während des Wischens.
+- WLAN-Einrichtung an einem neuen Ort: Die Netzsuche hängt nicht mehr, wenn das gespeicherte WLAN nicht da ist.
+- Logbuch: Kennzeichen von Privatflugzeugen (z. B. OECSH) zählen nicht mehr als Airline.
+- Logbuch: Mehr als 3.000 Flugzeuge am Tag werden richtig gezählt.
+- Vor jedem Neustart und Update wird das Logbuch gesichert.
+- Rund 23 KB mehr freier interner Speicher.
