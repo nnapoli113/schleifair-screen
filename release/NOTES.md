@@ -1,5 +1,2 @@
-- WLAN-Einrichtung an einem neuen Ort: Die Netzsuche hängt nicht mehr, wenn das gespeicherte WLAN nicht da ist.
-- Logbuch: Kennzeichen von Privatflugzeugen (z. B. OECSH) zählen nicht mehr als Airline.
-- Logbuch: Mehr als 3.000 Flugzeuge am Tag werden richtig gezählt.
-- Vor jedem Neustart und Update wird das Logbuch gesichert.
-- Rund 23 KB mehr freier interner Speicher.
+- Kurze Ausfälle von WLAN oder Flugdaten-Server werden überbrückt: Der letzte Flug bleibt bis zu 10 Minuten stehen, statt sofort „No data“ oder „No Wi-Fi“ zu zeigen.
+- Ab etwa 2 Minuten steht unten links, wie alt die Daten sind (z. B. „NNE · 3 min ago“).
